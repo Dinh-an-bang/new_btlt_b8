@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thêm và xóa hàng trong Table </title>
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+<link rel="stylesheet" type="text/css" href="Styles/Q16.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+
+</head>
+<body style="border:1px solid grey">
+  	<h2>Quản lý thông tin user</h2>
+    <form>
+        <input type="text" id="name" placeholder="Name">
+        <input type="text" id="email" placeholder="Email Address">
+        <input type="text" placeholder="Birthdate" id="datepicker">
+    	<input type="button" class="add-row" value="Add Row">
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Select</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Birthdate</th>
+            </tr>
+        </thead>
+        <tbody>
+           
+        </tbody>
+        <script>
+$(document).ready(function(){
+
+    // Kích hoạt Datepicker của jQuery UI
+    $("#datepicker").datepicker({
+        dateFormat: "dd/mm/yy",
+        changeMonth: true,
+        changeYear: true
+    });
+
+    // Hàm kiểm tra email hợp lệ
+    function isValidEmail(email) {
+        var regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return regex.test(email);
+    }
+
+    // Xử lý khi nhấn nút Add Row
+    $(".add-row").click(function(){
+        var name = $("#name").val().trim();
+        var email = $("#email").val().trim();
+        var birthdate = $("#datepicker").val().trim();
+
+        // Kiểm tra nhập đủ thông tin
+        if(name === "" || email === "" || birthdate === ""){
+            alert("Vui lòng nhập đầy đủ thông tin!");
+            return;
+        }
+
+        // Kiểm tra định dạng email
+        if(!isValidEmail(email)){
+            alert("Email không hợp lệ!");
+            return;
+        }
+
+        // Thêm dòng mới vào bảng
+        var markup = "<tr>" +
+                        "<td><input type='checkbox' name='record'></td>" +
+                        "<td>" + name + "</td>" +
+                        "<td>" + email + "</td>" +
+                        "<td>" + birthdate + "</td>" +
+                     "</tr>";
+        $("table tbody").append(markup);
+
+        // Xóa nội dung input sau khi thêm
+        $("#name, #email, #datepicker").val("");
+    });
+
+    // Xử lý khi nhấn Delete Row
+    $(".delete-row").click(function(){
+        $("table tbody").find('input[name="record"]:checked').each(function(){
+            $(this).closest("tr").remove();
+        });
+    });
+});
+</script>
+
+    </table>
+    <button type="button" class="delete-row">Delete Row</button>
+</body> 
+</html>
+
+

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Slideshow ảnh hoa</title>
+  <link rel="stylesheet" href="Styles/Q20.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+  <h2>Slideshow ảnh hoa</h2>
+  <div class="slideshow-container">
+    <button class="prev">&#10094;</button>
+    <div class="slider">
+      <div class="slide-track">
+        <img src="Images/0878913035-1620532649.jpg" alt="ảnh 1">
+        <img src="Images/Background-cay-xanh-duoi-chieu-hoang-hon.jpg" alt="ảnh 2">
+        <img src="Images/hinh-anh-nghe-thuat_052710918.jpg" alt="ảnh 3">
+        <img src="Images/jpeg.jpg" alt="ảnh 4">
+        <img src="Images/OIP.jpg" alt="ảnh 5">
+        <img src="Images/R (1).jpg" alt="ảnh 6">
+        <img src="Images/R.jpg" alt="ảnh 7">
+        <img src="https://picsum.photos/id/1033/200/150" alt="ảnh 8">
+        <img src="https://picsum.photos/id/1035/200/150" alt="ảnh 9">
+        <img src="https://picsum.photos/id/1039/200/150" alt="ảnh 10">
+      </div>
+    </div>
+    <button class="next">&#10095;</button>
+  </div>
+
+  <script>
+  $(document).ready(function(){
+      let position = 0;               // vị trí hiện tại
+      const slideWidth = 200;         // chiều rộng mỗi ảnh (theo CSS)
+      const visibleCount = 5;         // số ảnh hiển thị
+      const totalSlides = $(".slide-track img").length;
+      const maxPosition = totalSlides - visibleCount;
+
+      // Nút next
+      $(".next").click(function(){
+          if(position < maxPosition){
+              position++;
+              $(".slide-track").animate({left: -slideWidth * position}, 500);
+          }
+      });
+
+      // Nút prev
+      $(".prev").click(function(){
+          if(position > 0){
+              position--;
+              $(".slide-track").animate({left: -slideWidth * position}, 500);
+          }
+      });
+
+      // Tự động trượt
+      setInterval(function(){
+          if(position < maxPosition){
+              position++;
+          } else {
+              position = 0;
+          }
+          $(".slide-track").animate({left: -slideWidth * position}, 800);
+      }, 3000); // 3 giây tự động trượt
+  });
+  </script>
+</body>
+</html>
